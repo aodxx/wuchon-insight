@@ -1,20 +1,20 @@
 # Product Requirements — WUCHON INSIGHT
 
 ## User goal
-The user wants a good-looking app to browse the information in the supplied Google Sheet instead of reading the raw spreadsheet grid.
+ผู้ใช้ต้องการเว็บแอปหน้าตาสวยเพื่อดูข้อมูลใน Google Sheet แทนการอ่านตาราง และต้องการให้ซิงก์ข้อมูลอัตโนมัติกับชีตพร้อมเผยแพร่เว็บสาธารณะ
 
 ## Requirements
-1. Present a clear Thai-language operational overview, including events, logged matches, completion, prize pool, and production channel mix, based on values in the source sheet.
-2. Provide separate views for match records, upcoming fight program, automation activity, and creator feedback where source data exists.
-3. Provide match search and filters for publishing status and production track.
-4. Keep the app read-only. Never modify the source spreadsheet.
-5. Link to the original Google Sheet for verification and access to the full source data.
-6. Clearly disclose that displayed values are a snapshot, not live-synchronized data, and show its date.
-7. Provide a responsive layout suitable for desktop and mobile, with readable Thai typography and accessible interactive controls.
-8. Do not fabricate values when source cells are blank. Surface missing engagement data as unavailable.
+1. แสดงภาพรวมอีเวนต์ การแข่งขัน สถานะผลิต เงินรางวัล และช่องทางผลิตจากแหล่งข้อมูลจริง
+2. มีหน้าแยกสำหรับ Match Log, Fight Program, Run Log และ Creator Feedback พร้อมการค้นหา/กรองที่เกี่ยวข้อง
+3. แอปเป็น read-only เสมอ ไม่มี endpoint สำหรับแก้ไขชีต และไม่มี credential ฝั่ง client
+4. ซิงก์อัตโนมัติทุก 60 วินาที พร้อมปุ่ม refresh และแสดงเวลาซิงก์/สถานะ หากต้นทางขัดข้อง ให้คงข้อมูลล่าสุดที่แสดงได้และแสดงสถานะผิดพลาด
+5. ใช้ Google Visualization endpoint ผ่าน backend ที่จำกัดรายการแท็บแบบ allowlist พร้อม cache 30 วินาทีและ single-flight; ปฏิเสธ method อื่นที่ไม่ใช่ GET/HEAD
+6. แสดงข้อมูลว่างตามจริง ไม่สร้างค่าตัวชี้วัดเอง และเปิดลิงก์ต้นทางเมื่อเหมาะสม
+7. รองรับ desktop/mobile และภาษาไทยอ่านง่าย
+8. เผยแพร่เป็นเว็บสาธารณะตามคำขอ โดยเข้าใจว่าค่าจากแท็บที่เลือกและ endpoint อ่านข้อมูลสาธารณะจะเข้าถึงได้โดยผู้ใช้เว็บ
 
-## Source
-Google Sheet ID `1Rm3zGkspiyrEugi4f_vjGxz8O6flTpOuoEaTVBXo0rU`, titled “WUCHON INSIGHT - Master Production Tracker”. Relevant tabs: Dashboard, Match_Log, Event_Master, Run_Log, Creator_Feedback, Fight_Program, Job_Queue, Error_Log.
+## Source & access
+Google Sheet ID `1Rm3zGkspiyrEugi4f_vjGxz8O6flTpOuoEaTVBXo0rU`, title “WUCHON INSIGHT - Master Production Tracker”. มีแท็บ Dashboard, Match_Log, Event_Master, Run_Log, Creator_Feedback, Fight_Program, Job_Queue และ Error_Log. ผู้ใช้อนุมัติเปลี่ยนสิทธิ์ลิงก์ทั่วไปจาก Editor เป็น Viewer ที่โฟลเดอร์ระดับบนชื่อ “🥵🥵 YouTube🤬🤬 เพื่อสร้างรายได้”; มีผลกับโฟลเดอร์/ไฟล์ย่อยอื่นด้วย
 
-## Limitations for this release
-Data is a point-in-time frontend snapshot; live refresh requires a separately authorized source connection and is not represented as available.
+## Freshness semantics
+ไม่ใช่ push/instant real-time: เป็น near-real-time polling ทุก 60 วินาที และ Google response cache 30 วินาที. ระบุความถี่นี้ใน UI อย่างตรงไปตรงมา.
